@@ -1,5 +1,5 @@
 // make.fun token-radar-01 entrypoint (Node 22, standard library only, no network).
-// Reads /input/snapshot.json (or --input <file|dir>), executes dashboard/model.js via node:vm
+// Reads /input/snapshot.json (or --input <file|dir>), executes dashboard/a-model.js via node:vm
 // so the CLI and browser share one exact model file, writes board.json, data.js, copies
 // dashboard/ and screenshots/ into /output (or MAKEFUN_OUTPUT_DIR), and seals dossier.json last.
 
@@ -135,10 +135,10 @@ function loadSharedModel(modelPath: string): { computeRadar: (s: Snapshot) => Ra
   const sandbox: Record<string, unknown> = { Math, Date, Number, String, Array, Object, Set, RegExp, JSON };
   sandbox.globalThis = sandbox;
   vm.createContext(sandbox);
-  vm.runInContext(source, sandbox, { filename: 'dashboard/model.js' });
+  vm.runInContext(source, sandbox, { filename: 'dashboard/a-model.js' });
   const mod = sandbox.TokenRadarModel as { computeRadar?: (s: Snapshot) => RadarResult } | undefined;
   if (!mod || typeof mod.computeRadar !== 'function') {
-    throw new Error('dashboard/model.js did not export TokenRadarModel.computeRadar');
+    throw new Error('dashboard/a-model.js did not export TokenRadarModel.computeRadar');
   }
   return { computeRadar: mod.computeRadar };
 }
@@ -209,7 +209,7 @@ function main(): void {
   const outDir = readArg('output', process.env.MAKEFUN_OUTPUT_DIR ?? '/output');
   const snapshot = parseSnapshot(readFileSync(inputFile, 'utf8'));
 
-  const { computeRadar } = loadSharedModel(join(HERE, 'dashboard', 'model.js'));
+  const { computeRadar } = loadSharedModel(join(HERE, 'dashboard', 'a-model.js'));
   const radar = computeRadar(snapshot);
   validateBoard(radar.rows, snapshot);
 
