@@ -1,0 +1,12 @@
+kit/
+reference/
+out/
+out2/
+scratch/
+logs/
+BRIEF.md
+AGY-OPENER.md
+*.tar.gz
+*.tgz
+.DS_Store
+node_modules/
